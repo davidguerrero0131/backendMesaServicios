@@ -1,0 +1,43 @@
+ARCHIVOS DE BASE DE DATOS - Mesa de Servicios HUSRT
+====================================================
+
+Contenido de esta carpeta:
+
+1. mesa_servicios_backup_completo.sql (41 KB)
+   - Base de datos completa con estructura y datos de prueba
+   - Incluye: 10 usuarios, 12 casos, 15 areas, 55 categorias, 61 servicios
+   - Contrasena admin: HusrtAdmin2025!
+   - Usuarios de prueba: Husrt2025!
+   - Uso: Desarrollo, pruebas, demos
+   - Importar: mysql -u root -p mesa_servicios_husrt < mesa_servicios_backup_completo.sql
+
+2. schema_only.sql (19 KB)
+   - Solo estructura de tablas, sin datos
+   - 16 tablas con indices y relaciones
+   - Uso: Instalacion en produccion
+   - Importar: mysql -u root -p mesa_servicios_husrt < schema_only.sql
+
+3. datos_prueba.sql (20 KB)
+   - Script para poblar base existente con datos de prueba
+   - ADVERTENCIA: Elimina casos y usuarios existentes (excepto admin)
+   - Uso: Agregar datos de prueba a instalacion existente
+   - Importar: mysql -u root -p mesa_servicios_husrt < datos_prueba.sql
+
+4. README_DATABASE.md (13 KB)
+   - Documentacion completa de archivos SQL
+   - Guias de uso por escenario
+   - Procedimientos de backup y mantenimiento
+
+AREAS PRINCIPALES (gestionan solicitudes):
+- Gestion de la Informacion (22 categorias)
+- Gestion de Indicadores (6 categorias)
+- Novedades de Habilitacion (9 categorias)
+- Comunicaciones (18 categorias)
+
+NOTAS IMPORTANTES:
+- Todos los archivos actualizados al 2025-10-31 13:50
+- Codigo sin emoticones (profesional)
+- Solo 4 areas principales gestionan solicitudes
+- Backup incluye correccion de areas y limpieza de codigo
+
+Para mas informacion consulte: README_DATABASE.md

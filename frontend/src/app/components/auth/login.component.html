@@ -1,0 +1,124 @@
+<div class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+  <div class="sm:mx-auto sm:w-full sm:max-w-md">
+    <!-- Logo del Hospital -->
+    <div class="flex justify-center mb-6">
+      <img
+        src="https://hospitalsanrafaeltunja.gov.co/wp-content/uploads/2025/06/logo-admin-1024x315.png"
+        alt="Hospital Universitario San Rafael de Tunja"
+        class="h-24 w-auto object-contain"
+      />
+    </div>
+
+    <h2 class="text-center text-3xl font-extrabold text-gray-900">
+      Mesa de Servicios
+    </h2>
+    <p class="mt-2 text-center text-sm text-gray-600">
+      Hospital Universitario San Rafael de Tunja
+    </p>
+  </div>
+
+  <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+    <div class="bg-white py-8 px-4 shadow-xl sm:rounded-lg sm:px-10">
+      <form class="space-y-6" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <!-- Campo de usuario -->
+        <div>
+          <label for="codigo" class="label-field">
+            Código de usuario
+          </label>
+          <div class="mt-1">
+            <input
+              id="codigo"
+              name="codigo"
+              type="text"
+              autocomplete="username"
+              required
+              formControlName="codigo"
+              class="input-field"
+              [class.border-red-500]="loginForm.get('codigo')?.invalid && loginForm.get('codigo')?.touched"
+              placeholder="Ingrese su código"
+            />
+          </div>
+          <p
+            *ngIf="loginForm.get('codigo')?.invalid && loginForm.get('codigo')?.touched"
+            class="mt-1 text-sm text-red-600"
+          >
+            El código de usuario es requerido
+          </p>
+        </div>
+
+        <!-- Campo de contraseña -->
+        <div>
+          <label for="contrasena" class="label-field">
+            Contraseña
+          </label>
+          <div class="mt-1">
+            <input
+              id="contrasena"
+              name="contrasena"
+              type="password"
+              autocomplete="current-password"
+              required
+              formControlName="contrasena"
+              class="input-field"
+              [class.border-red-500]="loginForm.get('contrasena')?.invalid && loginForm.get('contrasena')?.touched"
+              placeholder="Ingrese su contraseña"
+            />
+          </div>
+          <p
+            *ngIf="loginForm.get('contrasena')?.invalid && loginForm.get('contrasena')?.touched"
+            class="mt-1 text-sm text-red-600"
+          >
+            La contraseña es requerida
+          </p>
+        </div>
+
+        <!-- Mensaje de error -->
+        <div
+          *ngIf="errorMensaje"
+          class="rounded-md bg-red-50 border border-red-200 p-4"
+        >
+          <div class="flex">
+            <div class="flex-shrink-0">
+              <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <div class="ml-3">
+              <p class="text-sm text-red-700">
+                {{ errorMensaje }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón de inicio de sesión -->
+        <div>
+          <button
+            type="submit"
+            [disabled]="loginForm.invalid || cargando"
+            class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+          >
+            <span *ngIf="!cargando">Iniciar sesión</span>
+            <span *ngIf="cargando" class="flex items-center">
+              <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              Iniciando sesión...
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pie de página -->
+  <footer class="mt-8 text-center">
+    <p class="text-sm text-gray-600">
+      © {{currentYear}} Hospital Universitario San Rafael de Tunja
+    </p>
+    <p class="mt-1 text-xs text-gray-500">
+      Sistema de Gestión de Casos y Soporte
+    </p>
+  </footer>
+</div>

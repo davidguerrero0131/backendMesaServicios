@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chmod:*)",
+      "Bash(npm install)",
+      "Bash(./verificar.sh:*)",
+      "Bash(cat:*)",
+      "Bash(mysql:*)",
+      "Bash(curl:*)",
+      "Bash(python3:*)",
+      "Bash(npm start)",
+      "Bash(ng serve:*)",
+      "Bash(lsof:*)",
+      "Bash(ss:*)",
+      "Bash(kill:*)",
+      "Bash(npm run dev:*)",
+      "Bash(printf:*)",
+      "Bash(xargs kill -9)",
+      "Bash(find:*)",
+      "Bash(npm run build:*)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(taskkill:*)",
+      "Bash(ping:*)",
+      "Bash(nul)",
+      "Bash(node:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
